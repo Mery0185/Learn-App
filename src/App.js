@@ -1,25 +1,23 @@
-import logo from './logo.svg';
+
 import './App.css';
 
-function App() {
+function WhoAmI({name, surname, link}) {
+  return (
+    <div>
+      <h1>My name is {name()}, surname - {surname}</h1>
+      <a href={link}>My profile</a>
+    </div>
+  )
+}
+
+export default function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <WhoAmI name= {()=> {return "John"}} surname="Smith" link="instagram.com"/>
+    <WhoAmI name= {()=> {return "Josh"}} surname="Black" link="instagram.com"/>
+    <WhoAmI name= {()=> {return "Bohn"}} surname="Doll" link="instagram.com"/>
     </div>
   );
 }
 
-export default App;
+
