@@ -1,14 +1,46 @@
 
 import { Component } from 'react';
+import styled from 'styled-components';
 import './App.css';
+
+const EmpItem = styled.div`
+padding: 20px;
+margin-bottom: 15px;
+border-radius: 5px;
+box-shadow: 5px 5px 10px rgba(0,0,0, .2);
+a {
+  display: block;
+  margin: 10px 0 10px 0;
+  color: ${props => props.active ? "orange" : "black"};
+}
+input {
+  display: block;
+  margin-top: 10px;
+}
+`;
+
+const Header = styled.h2`
+  font-size: 24px;
+`;
+
+
+export const Button = styled.button`
+display:block;
+padding: 5px 15px;
+background-color: gold;
+border: 1px solid rgba(0,0,0, .2);
+box-shadow: 5px 5px 10px rgba(0,0,0, .2)
+`;
 
 class WhoAmI extends Component {
   constructor(props) {
     super(props);
     this.state = {
       years: 27,
-      text: "Send"
+      text: "Send",
+      position: ""
     }
+    // this.nextYear = this.nextYear.bind(this)
   }
 
   nextYear = () => {
@@ -18,29 +50,49 @@ class WhoAmI extends Component {
     })) 
   }
 
+  commitInputChanges = (e, color) => {
+    console.log(color);
+this.setState({
+  position:e.target.value
+})
+  }
+
   render() {
     const {name, surname, link} = this.props;
+    const {position, text, years} = this.state;
     return (
-      <div>
+      <EmpItem active>
         
-        <h2>My name is {name}, 
+        <Header> My name is {name}, 
           my surname is {surname}, 
-          my age {this.state.years} 
-          </h2>
-          <button onClick={this.nextYear}>{this.state.text}</button>
+          my age {years},
+          position - {position}
+
+          </Header>
+          <Button onClick={this.nextYear}>{text} </Button>
           <a href={link}>My profile</a>
-      </div>
+          <form>
+            <span>Введите должность</span>
+            <input type="text" onChange={(e) => this.commitInputChanges(e, "some color")} />
+          </form>
+      </EmpItem>
     )
   }
 
 }
+
+const Wrapper = styled.div`
+width: 600px;
+margin: 80px auto 0 auto;
+`;
+
 export default function App() {
   return (
-    <div className="App">
+    <Wrapper>
     <WhoAmI name= "John" surname="Smith" link="instagram.com"/>
     <WhoAmI name= "Josh" surname="Black" link="instagram.com"/>
     <WhoAmI name= "Bohn" surname="Doll" link="instagram.com"/>
-    </div>
+    </Wrapper>
   );
 }
 
